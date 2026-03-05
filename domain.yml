@@ -1,6 +1,7 @@
 version: "3.1"
-
-slots:
+actions:
+  - action_check_sufficient_funds
+slots:  
   recipient:
     type: text
     mappings:
@@ -13,6 +14,10 @@ slots:
     type: bool
     mappings:
       - type: from_llm
+  has_sufficient_funds:
+    type: bool
+    mappings:
+      - type: controlled
       
 responses:
   utter_ask_recipient:
@@ -24,6 +29,12 @@ responses:
   utter_transfer_complete:
     - text: "All done. {amount} has been sent to {recipient}."
 
+  utter_ask_final_confirmation:
+    - text: "Just to confirm, you want to send {amount} to {recipient}, is that correct?"
+  utter_transfer_cancelled:
+    - text: "Your transfer has been cancelled."
+  utter_insufficient_funds:
+    - text: "It looks like you don't have enough funds to complete this transfer."
   utter_free_chitchat_response:
     - text: "placeholder"
       metadata:
